@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Writing  — Ghada Alani</title>
+<style>
+:root{--navy:#3d4863;--pink:#e96f98;--pale:#fff0f1;--paper:#fffdfb;--ink:#343d55}
+*{box-sizing:border-box} body{margin:0;background:var(--pale);color:var(--ink);font-family:Georgia,serif}
+.cover{min-height:100svh;display:grid;place-items:center;padding:28px 16px;background:linear-gradient(#fff0f11a,#fff0f11a),url('writing_notebook_cover.png') center/cover no-repeat}
+.cover-card{width:min(100%,560px);padding:42px 30px;background:var(--navy);color:white;border-radius:32px;text-align:center;box-shadow:0 16px 45px #25304b40}
+.cover-card h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0;text-transform:uppercase}
+.rule{height:3px;background:#fff;margin:24px auto;width:78%}.cover-card p{font:500 1.2rem/1.5 Arial,sans-serif;margin:0}.cover-card strong{display:block;font-weight:700}
+.enter{display:inline-block;margin-top:28px;padding:13px 24px;border-radius:8px;background:#f18aaa;color:#fff;text-decoration:none;font:700 14px Arial,sans-serif;letter-spacing:.5px}
+main{max-width:900px;margin:0 auto;padding:52px 18px 70px}.top{text-align:center;margin-bottom:24px}.top h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}.top p{font:14px Arial,sans-serif;color:#8d6172}
+.paper{background:var(--paper);border:3px solid #e98ba5;border-radius:18px;padding:clamp(20px,5vw,42px);box-shadow:0 12px 35px #39445f18}
+label{display:block;margin:18px 0 8px;font:700 12px Arial,sans-serif;letter-spacing:1px;color:var(--navy)}
+input,select,textarea{width:100%;border:1px solid #e7a1b4;border-radius:9px;background:#fff9fa;padding:14px;color:var(--ink);font:16px Arial,sans-serif;outline:none}
+input:focus,select:focus,textarea:focus{border:2px solid var(--pink)}textarea{min-height:360px;resize:vertical;line-height:1.8;font:17px/1.8 Georgia,serif;background-image:linear-gradient(transparent 96%,#f2dfe5 97%);background-size:100% 36px}
+.row{display:grid;grid-template-columns:1fr 190px;gap:14px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:8px;padding:13px 19px;background:var(--navy);color:white;font-weight:700;cursor:pointer}button.alt{background:#e98ba5}button:hover{filter:brightness(.94)}#stats{font:13px Arial,sans-serif;color:#b65d79;margin-top:14px}#preview{display:none;margin-top:24px;padding:22px;border:1px dashed #e7a1b4;border-radius:10px;white-space:pre-wrap;line-height:1.8}footer{text-align:center;color:#a95673;font:13px Arial,sans-serif;padding:0 15px 28px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.cover-card{padding:34px 20px}.cover-card p{font-size:1rem}}
+</style>
+</head>
+<body>
+<section class="cover" aria-label="Your uploaded notebook cover">
+  <div class="cover-card">
+    <h1>My Writing<br></h1>
+    <div class="rule"></div>
+    <p>This website belongs to<strong>Ghada Alani</strong></p>
+    <a class="enter" href="#writing">OPEN MY Writing</a>
+  </div>
+</section>
+<main id="writing">
+  <div class="top"><h2>My Writing Desk</h2><p>A little space for all your thoughts and stories ✿</p></div>
+  <section class="paper">
+    <div class="row">
+      <div><label for="title">ARTICLE TITLE</label><input id="title" placeholder="Give your article a title..." /></div>
+      <div><label for="category">CATEGORY</label><select id="category"><option>Personal</option><option>Education</option><option>Lifestyle</option><option>Technology</option><option>Stories</option><option>Opinion</option><option>Other</option></select></div>
+    </div>
+    <label for="article">YOUR WRITING</label>
+    <textarea id="article" placeholder="Start writing here...\n\nLet your ideas flow. This is your writing"></textarea>
+    <div id="stats">0 words · 0 characters</div>
+    <div class="buttons">
+      <button id="save">Save draft</button><button class="alt" id="previewBtn">Preview</button><button id="download">Download .txt</button><button class="alt" id="clear">Clear</button>
+    </div>
+    <article id="preview"></article>
+  </section>
+</main>
+<footer>✿ Made with love for Kennedy Jones ✿</footer>
+<script>
+const title=document.querySelector('#title'),article=document.querySelector('#article'),category=document.querySelector('#category'),stats=document.querySelector('#stats'),preview=document.querySelector('#preview');
+function update(){const t=article.value.trim();stats.textContent=`${t?t.split(/\s+/).length:0} words · ${article.value.length} characters`;}
+function save(){localStorage.setItem('kennedyNotebook',JSON.stringify({title:title.value,article:article.value,category:category.value}));alert('Your draft is saved in this browser 🌸');}
+const saved=localStorage.getItem('kennedyNotebook');if(saved){try{const d=JSON.parse(saved);title.value=d.title||'';article.value=d.article||'';category.value=d.category||'Personal';}catch(e){}}update();
+article.addEventListener('input',update);title.addEventListener('input',()=>localStorage.setItem('kennedyNotebook',JSON.stringify({title:title.value,article:article.value,category:category.value})));
+article.addEventListener('input',()=>localStorage.setItem('kennedyNotebook',JSON.stringify({title:title.value,article:article.value,category:category.value})));
+category.addEventListener('change',()=>localStorage.setItem('kennedyNotebook',JSON.stringify({title:title.value,article:article.value,category:category.value})));
+document.querySelector('#save').onclick=save;
+document.querySelector('#previewBtn').onclick=()=>{preview.style.display=preview.style.display==='block'?'none':'block';preview.textContent=(title.value||'Untitled article')+'\nCategory: '+category.value+'\n\n'+article.value;};
+document.querySelector('#download').onclick=()=>{const blob=new Blob([title.value+'\nCategory: '+category.value+'\n\n'+article.value],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='My-Writing-Notebook.txt';a.click();URL.revokeObjectURL(url);};
+document.querySelector('#clear').onclick=()=>{if(confirm('Clear this article?')){title.value='';article.value='';update();preview.style.display='none';localStorage.removeItem('kennedyNotebook');}};
+</script>
+</body>
+</html>
